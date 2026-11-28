@@ -1,0 +1,22 @@
+﻿@page "/"
+@using task3.Services
+@inject LibraryData Data
+@inject NavigationManager Nav
+
+<h3>University Library Management System</h3>
+<p>Current URI: @Nav.Uri</p>
+
+<p>Total Books: @Data.Books.Count | Registered Members: @Data.Members.Count</p>
+
+<div class="mb-3">
+    <a href="books" class="btn btn-primary me-2">View Books</a>
+    <a href="add-book" class="btn btn-success">Add New Book</a>
+</div>
+
+<h5>Registered Library Members</h5>
+<ul>
+    @foreach (var m in Data.Members)
+    {
+        <li>@m.MemberId - @m.StudentName (@m.RegistrationNumber, @m.Department)</li>
+    }
+</ul>

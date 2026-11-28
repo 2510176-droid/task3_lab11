@@ -1,0 +1,39 @@
+﻿@page "/book-details/{BookId:int}"
+@using task3.Models
+@using task3.Services
+@inject LibraryData Data
+@inject NavigationManager Nav
+
+<h3>Book Details</h3>
+
+@if (selectedBook == null)
+{
+    <div class="alert alert-danger">Invalid or unavailable Book ID (@BookId).</div>
+}
+else
+{
+    <ul>
+        <li><strong>Book ID:</strong> @selectedBook.BookId</li>
+        <li><strong>Title:</strong> @selectedBook.BookTitle</li>
+        <li><strong>Author:</strong> @selectedBook.AuthorName</li>
+        <li><strong>ISBN:</strong> @selectedBook.ISBN</li>
+        <li><strong>Category:</strong> @selectedBook.Category</li>
+        <li><strong>Publication Year:</strong> @selectedBook.PublicationYear</li>
+        <li><strong>Total Copies:</strong> @selectedBook.TotalCopies</li>
+        <li><strong>Available Copies:</strong> @selectedBook.AvailableCopies</li>
+    </ul>
+}
+
+<button class="btn btn-secondary" @onclick='() => Nav.NavigateTo("books")'>Back to Book List</button>
+
+@code {
+    [Parameter]
+    public int BookId { get; set; }
+
+    private Book? selectedBook;
+
+    protected override void OnParametersSet()
+    {
+        selectedBook = Data.Books.FirstOrDefault(b => b.BookId == BookId);
+    }
+}

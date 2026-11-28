@@ -1,0 +1,82 @@
+﻿@page "/add-book"
+@using task3.Models
+@using task3.Services
+@inject LibraryData Data
+
+<h3>Add New Book</h3>
+
+@if (!string.IsNullOrEmpty(StatusMessage))
+{
+    <div class="alert alert-info">@StatusMessage</div>
+}
+
+<div class="mb-2">
+    <label>Book ID:</label>
+    <input type="number" class="form-control" @bind="newBook.BookId" />
+</div>
+<div class="mb-2">
+    <label>Book Title:</label>
+    <input type="text" class="form-control" @bind="newBook.BookTitle" />
+</div>
+<div class="mb-2">
+    <label>Author Name:</label>
+    <input type="text" class="form-control" @bind="newBook.AuthorName" />
+</div>
+<div class="mb-2">
+    <label>ISBN:</label>
+    <input type="text" class="form-control" @bind="newBook.ISBN" />
+</div>
+<div class="mb-2">
+    <label>Category:</label>
+    <input type="text" class="form-control" @bind="newBook.Category" />
+</div>
+<div class="mb-2">
+    <label>Publication Year:</label>
+    <input type="number" class="form-control" @bind="newBook.PublicationYear" />
+</div>
+<div class="mb-2">
+    <label>Total Copies:</label>
+    <input type="number" class="form-control" @bind="newBook.TotalCopies" />
+</div>
+<div class="mb-3">
+    <label>Available Copies:</label>
+    <input type="number" class="form-control" @bind="newBook.AvailableCopies" />
+</div>
+
+<button class="btn btn-primary" @onclick="AddBookRecord">Add Book</button>
+
+@code {
+    private Book newBook = new();
+    private string StatusMessage = "";
+
+    private void AddBookRecord()
+    {
+        if (newBook.BookId <= 0 || string.IsNullOrWhiteSpace(newBook.BookTitle) ||
+            string.IsNullOrWhiteSpace(newBook.AuthorName) || string.IsNullOrWhiteSpace(newBook.ISBN))
+        {
+            StatusMessage = "Please fill in all required fields with valid values.";
+            return;
+        }
+
+        if (Data.Books.Any(b => b.BookId == newBook.BookId))
+        {
+            StatusMessage = $"Book ID {newBook.BookId} already exists. Enter a unique ID.";
+            return;
+        }
+
+        Data.Books.Add(new Book
+        {
+            BookId = newBook.BookId,
+            BookTitle = newBook.BookTitle,
+            AuthorName = newBook.AuthorName,
+            ISBN = newBook.ISBN,
+            Category = newBook.Category,
+            PublicationYear = newBook.PublicationYear,
+            TotalCopies = newBook.TotalCopies,
+            AvailableCopies = newBook.AvailableCopies
+        });
+
+        StatusMessage = "Book added successfully!";
+        newBook = new Book();
+    }
+}
